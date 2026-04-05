@@ -1,0 +1,27 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Barber {
+  id         Int       @id @default(autoincrement())
+  name       String
+  profilePic String
+  bio        String
+  specialty  String
+  bookings   Booking[]
+}
+
+model Booking {
+  id           Int      @id @default(autoincrement())
+  customerName String
+  service      String
+  bookingDate  DateTime
+  barberId     Int
+  barber       Barber   @relation(fields: [barberId], references: [id])
+  createdAt    DateTime @default(now())
+}
